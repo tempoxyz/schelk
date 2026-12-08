@@ -56,7 +56,9 @@ jobs:
       fmt-flags: --check
 
   integration:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-26.04 ships a thin-provisioning-tools whose era_invalidate
+    # requires a value for --metadata-snapshot, which breaks the VM tests.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       id-token: write
